@@ -235,11 +235,11 @@ def _tax_field(pages: Pages) -> Field | None:
     return Field(f"{total:.2f}", 0.95, first)
 
 
-def _currency(pages: Pages, hint: str) -> Field | None:
+def _currency(pages: Pages, hint: str, place: Place | None = None) -> Field | None:
     if hint:
         code = CURRENCIES.get(hint) or (hint if hint in CODES else None)
         if code:
-            return Field(code, 0.95)
+            return Field(code, 0.95, place)
     for p, lines in enumerate(pages, 1):
         for n, line in enumerate(lines, 1):
             for m in re.finditer(r"£|\$|€|\bRs\.|\b(?:GBP|USD|EUR|INR)\b", line):
@@ -347,7 +347,7 @@ def extract_fields(pages: Pages) -> Extraction:
             fields["subtotal"] = sub[0]
         if tax := _tax_field(pages):
             fields["tax"] = tax
-        if currency := _currency(pages, total[1] if total else ""):
+        if currency := _currency(pages, total[1] if total else "", total[0].place if total else None):
             fields["currency"] = currency
         ex.items = _items(pages)
     return ex

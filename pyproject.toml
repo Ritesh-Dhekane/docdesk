@@ -31,4 +31,4 @@ pythonpath = ["scripts", "eval"]
 
 [tool.mypy]
 strict = true
-files = ["src", "scripts", "eval"]
+files = ["src", "scripts", "eval", "tests"]
