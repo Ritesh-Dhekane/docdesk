@@ -48,6 +48,8 @@ def review(ex: Extraction, text: str) -> None:
     problems, checked = check_sums(ex)
     money = [ex.fields[n] for n in ("subtotal", "tax", "total") if n in ex.fields]
     for f in money:
+        if f.source == "person":
+            continue  # a person's value keeps full confidence; the sums are still reported below
         if problems:
             f.confidence = min(f.confidence, 0.4)
             f.note = f.note or "the sums do not add up"
@@ -65,7 +67,7 @@ def review(ex: Extraction, text: str) -> None:
     for name, f in ex.fields.items():
         if f.source == "model":
             reasons.append(f"The {name.replace('_', ' ')} comes from the optional model and needs a person to confirm it.")
-        elif f.confidence < TRUST and not (problems and name in ("subtotal", "tax", "total")):
+        elif f.source != "person" and f.confidence < TRUST and not (problems and name in ("subtotal", "tax", "total")):
             why = f" ({f.note})" if f.note else ""
             reasons.append(f"The {name.replace('_', ' ')} is uncertain, confidence {f.confidence:.2f}{why}.")
     if INSTRUCTION.search(text):
