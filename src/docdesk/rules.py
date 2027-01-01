@@ -130,7 +130,8 @@ NUMBER_LABELS = {
     "bill": r"(?:(?:bill|statement|account)\s*(?:number|no\.?|#)|bill\s+ref(?:erence)?)",
     "letter": r"(?:our\s+)?ref(?:erence)?(?:\s*(?:number|no\.?))?",
 }
-NUMBER_VALUE = r"(?=[A-Z0-9/._-]*\d)[A-Z0-9][A-Z0-9/._-]{2,}"
+# digits may be written in groups ("4400 1182 93"), but only when nothing else follows closely on the line
+NUMBER_VALUE = r"(?:\d{2,}(?: \d{2,})+(?=\s{2,}|\s*$)|(?=[A-Z0-9/._-]*\d)[A-Z0-9][A-Z0-9/._-]{2,})"
 ISSUE_LABEL = r"(?:invoice\s+date|date\s+of\s+issue|issue\s+date|issued|bill\s+date|statement\s+date|receipt\s+date|raised(?:\s+on)?|dated|date)"
 DUE_LABEL = r"(?:due\s+date|payment\s+due(?:\s+by)?|due\s+by|due|pay\s+by|payable\s+by)"
 # an invoice or receipt number that may share the line with a date

@@ -102,20 +102,20 @@ python eval/run_eval.py tuning|heldout|hard|hard2|hard3 [--show]
 **Read this honestly:** 100% says the rules fit these documents, not that they work on yours. The samples come from one generator, written by the same person as the rules, with a few layouts and label wordings. Real invoices are messier. Three sets of awkward hand-written texts, all by the same author, show what fails:
 
 - `eval/hard/` (six texts) and `eval/hard2/` (eight texts). **The rules have been tuned on both**, so neither score is a fair test any more.
-- `eval/hard3/` (ten texts: Indian GST, UK, US and EU layouts), written and committed before the last round of rule changes. **No rule was changed to fit it.** It was run once for the "before" figure (summary only) and once after. The person who wrote it also wrote the rules, so it is not an independent test.
+- `eval/hard3/` (ten texts: Indian GST, UK, US and EU layouts), written and committed before the last round of rule changes. It was run once for the "before" figure (summary only) and once after. **One rule was fixed because of what it showed** (see below); nothing else was changed to fit it. The person who wrote it also wrote the rules, so it is not an independent test.
 
-| | hard (tuned on) | hard2 (tuned on) | hard3 (not tuned on) |
+| | hard (tuned on) | hard2 (tuned on) | hard3 (one fix only) |
 |---|---|---|---|
 | document type right, before / now | 6/6 / 6/6 | 5/8 / 8/8 | 8/10 / 8/10 |
 | fields, before | 31/31 | 26/43 (60.5%) | 33/66 (50.0%) |
-| fields, now | 31/31 | 43/43 (100%) | 34/66 (51.5%) |
+| fields, now | 31/31 | 43/43 (100%) | 35/66 (53.0%) |
 | line items, all amounts right, now | 6/6 | 6/8 | 2/10 |
-| wrong value with confidence >= 0.75 | 0 | 0 | **1** |
+| wrong value with confidence >= 0.75 | 0 | 0 | 0 (1 before the fix) |
 | correct documents flagged anyway | 1/5 | 5/7 | 9/9 |
 
 The last round added: an invoice number in the title (`INVOICE CH-66`), `Bill ref`, `Our ref` (always sent to review), `Raised on` and `Dated`, a date after a receipt number, a due date or a total inside a sentence, and no-decimal subtotal, tax and line amounts, accepted only when they add up. **The hard2 gain did not carry over to hard3**: most of it is specific to wordings already seen.
 
-The confident wrong value on `hard3`: an account number written in groups (`4400 1182 93`) is read as `4400` with confidence 0.95. The document goes to review for other reasons, but the number itself is not marked. This is not fixed yet.
+Fixed because of `hard3`: an account number written in groups (`4400 1182 93`) was read as `4400` with confidence 0.95, a wrong value the program was sure about. It is now read whole.
 
 What still fails:
 - on `hard2`, the line items of a till slip (a count line sits between the items and the total) and of a delivery note (`40 @ 2.25` columns);

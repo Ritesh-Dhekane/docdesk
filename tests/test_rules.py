@@ -257,3 +257,11 @@ def test_whole_and_leader_dot_lines_only_when_they_add_up() -> None:
 def test_a_tax_invoice_title_does_not_end_the_items() -> None:
     got = read("Tax Invoice\n\nAudit      12,000\nCabling      4,500\n\nSub total      16,500\nGST      2,970\nTotal      19,470")
     assert [i.amount for i in got.items] == ["12000.00", "4500.00"]
+
+
+@pytest.mark.parametrize(("line", "number"), [
+    ("Invoice No: 4400 1182 93", "4400 1182 93"),
+    ("Invoice No: 4400 12 March 2026", "4400"),
+])
+def test_number_in_digit_groups(line: str, number: str) -> None:
+    assert analyse_pages(pages(INVOICE.replace("Invoice No: T-100", line))).value("number") == number
