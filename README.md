@@ -13,7 +13,7 @@ Python 3.11+. One dependency (`pypdf`). MIT licence.
 ## Install
 
 ```
-git clone <this repository> docdesk && cd docdesk
+git clone https://github.com/Ritesh-Dhekane/docdesk.git && cd docdesk
 python -m venv .venv && .venv/Scripts/activate      # Linux/macOS: source .venv/bin/activate
 pip install -e .            # add ".[mcp]" for the MCP server, ".[dev]" for tests and mypy
 ```
@@ -99,18 +99,18 @@ python eval/run_eval.py tuning|heldout|hard [--show]
 | documents that should be flagged, and were | 2/2 | 2/2 |
 | correct documents flagged anyway | 3/18 (ambiguous dates) | 0/8 |
 
-**Read this honestly:** 100% says the rules fit these documents, not that they work on yours. The samples come from one generator, written by the same person as the rules, with a few layouts and label wordings. Real invoices are messier. To show what fails, `eval/hard/` holds six awkward hand-written texts. The rules were not tuned on them:
+**Read this honestly:** 100% says the rules fit these documents, not that they work on yours. The samples come from one generator, written by the same person as the rules, with a few layouts and label wordings. Real invoices are messier. To show what fails, `eval/hard/` holds six awkward hand-written texts. The rules were written without looking at them; one rule was fixed afterwards because of what they showed (see below):
 
 ```
 hard: 6 documents
-  all fields: 26/31 = 83.9%
+  all fields: 27/31 = 87.1%
   line items fully right (amounts): 4/6 documents
-  wrong but not flagged (confidence >= 0.75): 1 fields
-    1-no-decimals.txt supplier: read '[ LOGO ]' (0.90), expected 'meadowbank plumbing supplies'
+  wrong but not flagged (confidence >= 0.75): 0 fields
 ```
 
+Fixed after the first run (which scored 26/31): a supplier name under a logo placeholder line was read as `[ LOGO ]` at 0.90, a wrong value the program was sure about. Such lines are now skipped.
+
 What failed there, and is not fixed:
-- a supplier name under a logo placeholder line is read as `[ LOGO ]` at 0.90. This is a **wrong value the program was sure about**, the worst kind;
 - an amount with no decimals (`Total 69`) is not read, so that document goes to review;
 - a total labelled `Amount payable` is not recognised (review);
 - `3rd of March 2026` is not read as a date, and neither is a date on the same line as the invoice number;

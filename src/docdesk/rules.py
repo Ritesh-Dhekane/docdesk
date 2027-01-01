@@ -168,7 +168,8 @@ def _supplier(pages: Pages) -> Field | None:
     if labelled:
         value, place, same = labelled
         return Field(value.strip(), 0.9 if same else 0.8, place)
-    skip = re.compile(r"^\s*(?:tax\s+)?(?:invoice|receipt|statement|bill|your bill|date|dear)\b|^\s*[\d\W]*$", re.I)
+    skip = re.compile(r"^\s*(?:tax\s+)?(?:invoice|receipt|statement|bill|your bill|date|dear)\b|^\s*[\d\W]*$"
+                      r"|^\s*(?:\[.*\]|<.*>|(?:company\s+|your\s+)?logo(?:\s+here)?)\s*$", re.I)  # placeholder where a logo goes
     lines = pages[0]
     for n, line in enumerate(lines[:4], 1):
         if skip.match(line):

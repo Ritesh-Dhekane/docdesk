@@ -143,3 +143,10 @@ def test_no_model_is_used_unless_given() -> None:
     model = FakeSuggester({"number": "T-100"})
     analyse_pages(pages(INVOICE.replace("Invoice No: T-100", "")))
     assert model.calls == 0
+
+
+@pytest.mark.parametrize("line", ["[ LOGO ]", "<company logo>", "Your logo here"])
+def test_logo_placeholder_is_not_the_supplier(line: str) -> None:
+    supplier = analyse_pages([[line, *INVOICE.splitlines()]]).fields["supplier"]
+    assert supplier.value == "Acme Test Supplies Ltd"
+    assert supplier.confidence < TRUST
