@@ -87,7 +87,7 @@ The CSV export puts a leading apostrophe before any text cell starting with `=`,
 `python scripts/make_samples.py` writes 30 invented documents (no real companies or people) and `eval/labels.json`. The split was fixed before any rule was written: every third document (10) is **held out**, 20 are **tuning**. The rules were written looking only at the tuning documents. The held-out set was run once, after the rules were written, and no rule was changed because of it.
 
 ```
-python eval/run_eval.py tuning|heldout|hard|hard2 [--show]
+python eval/run_eval.py tuning|heldout|hard|hard2|hard3 [--show]
 ```
 
 | | Tuning (20) | Held out (10) |
@@ -99,28 +99,27 @@ python eval/run_eval.py tuning|heldout|hard|hard2 [--show]
 | documents that should be flagged, and were | 2/2 | 2/2 |
 | correct documents flagged anyway | 3/18 (ambiguous dates) | 0/8 |
 
-**Read this honestly:** 100% says the rules fit these documents, not that they work on yours. The samples come from one generator, written by the same person as the rules, with a few layouts and label wordings. Real invoices are messier. Two sets of awkward hand-written texts show what fails:
+**Read this honestly:** 100% says the rules fit these documents, not that they work on yours. The samples come from one generator, written by the same person as the rules, with a few layouts and label wordings. Real invoices are messier. Three sets of awkward hand-written texts, all by the same author, show what fails:
 
-- `eval/hard/` (six texts). The first rules scored 26/31 on it. **The rules have since been tuned on it**, so its score is no longer a fair test.
-- `eval/hard2/` (eight texts), written and committed before that tuning. No rule was changed to fit it. It is small and by the same author, and its first run listed its failures, so treat it as a rough check, not an independent test.
+- `eval/hard/` (six texts) and `eval/hard2/` (eight texts). **The rules have been tuned on both**, so neither score is a fair test any more.
+- `eval/hard3/` (ten texts: Indian GST, UK, US and EU layouts), written and committed before the last round of rule changes. **No rule was changed to fit it.** It was run once for the "before" figure (summary only) and once after. The person who wrote it also wrote the rules, so it is not an independent test.
 
-| | hard (tuned on) | hard2 (not tuned on) |
-|---|---|---|
-| fields, before the tuning | 27/31 | 20/43 (46.5%) |
-| fields, now | 31/31 | 26/43 (60.5%) |
-| line items, all amounts right | 6/6 | 2/8 (was 1/8) |
-| wrong value with confidence >= 0.75 | 0 | 0 |
-| correct documents flagged anyway | 1/5 | 7/7 |
+| | hard (tuned on) | hard2 (tuned on) | hard3 (not tuned on) |
+|---|---|---|---|
+| document type right, before / now | 6/6 / 6/6 | 5/8 / 8/8 | 8/10 / 8/10 |
+| fields, before | 31/31 | 26/43 (60.5%) | 33/66 (50.0%) |
+| fields, now | 31/31 | 43/43 (100%) | 34/66 (51.5%) |
+| line items, all amounts right, now | 6/6 | 6/8 | 2/10 |
+| wrong value with confidence >= 0.75 | 0 | 0 | **1** |
+| correct documents flagged anyway | 1/5 | 5/7 | 9/9 |
 
-The tuning added: a total with no decimals (not trusted without a currency or matching sums), `Amount payable`, `3rd of March 2026`, a date on the same line as the invoice number, `Rs` on line amounts, and a table with no header line. The one correct document still flagged in `hard` has a total higher than its only line item.
+The last round added: an invoice number in the title (`INVOICE CH-66`), `Bill ref`, `Our ref` (always sent to review), `Raised on` and `Dated`, a date after a receipt number, a due date or a total inside a sentence, and no-decimal subtotal, tax and line amounts, accepted only when they add up. **The hard2 gain did not carry over to hard3**: most of it is specific to wordings already seen.
 
-What still fails on `hard2`; the documents concerned all go to review:
-- three documents are not recognised as the right type, or only with low confidence;
-- a number under `Our ref`, `Invoice number:` in a letter-like invoice, `Bill ref`, `INVOICE CH-66` or `Invoice: PB 4471` is not read;
-- a date after `Raised on`, after a receipt number, or after `Invoice: ... of` is not read;
-- a due date in a sentence, and a `Sub total`, `GST` or line amount with no decimals, are not read;
-- a total in a sentence (`The amount payable is ...`), `Total due: 156` and `Rs. 22000/-` in documents of unrecognised type are not read;
-- line items with leader dots, whole-number amounts or no clear item block are missed.
+The confident wrong value on `hard3`: an account number written in groups (`4400 1182 93`) is read as `4400` with confidence 0.95. The document goes to review for other reasons, but the number itself is not marked. This is not fixed yet.
+
+What still fails:
+- on `hard2`, the line items of a till slip (a count line sits between the items and the total) and of a delivery note (`40 @ 2.25` columns);
+- on `hard3`, most subtotals, totals and line items, many numbers and dates, and two document types. Those documents all go to review.
 
 Also known: only `GBP`, `USD`, `EUR` and `INR` are recognised, and a discount line is not understood (the sums disagree, so it goes to review, which is the intended result).
 
@@ -128,7 +127,7 @@ Also known: only `GBP`, `USD`, `EUR` and `INR` are recognised, and a discount li
 
 ```
 pip install -e ".[dev,mcp]"
-pytest          # 54 tests: rules, sums, the planted instruction, totals, CSV, web server checks, MCP session
+pytest          # 64 tests: rules, sums, the planted instruction, totals, CSV, web server checks, MCP session
 mypy            # strict
 ```
 
