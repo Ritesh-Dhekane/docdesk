@@ -6,7 +6,7 @@ from make_samples import pdf
 
 from docdesk.analyse import analyse, analyse_pages
 from docdesk.llm import FakeSuggester
-from docdesk.model import TRUST
+from docdesk.model import TRUST, Extraction
 from docdesk.reader import DocumentError, read_pages
 from docdesk.rules import find_date, parse_amount
 
@@ -190,3 +190,70 @@ def test_rs_amounts_and_a_table_with_no_header() -> None:
     assert [i.amount for i in analyse_pages(pages(HEAD + body)).items] == ["1500.00"]
     trap = "Old balance      10.00\nThank you for the order\nWidgets      5.00\nTotal      5.00"
     assert [i.amount for i in analyse_pages(pages(HEAD + trap)).items] == ["5.00"]
+
+
+def read(text: str) -> Extraction:
+    return analyse_pages(pages("Acme Test Supplies Ltd\n1 Test Road\n" + text))
+
+
+def test_titles_for_cash_receipts_and_utility_bills() -> None:
+    assert read("CASH RECEIPT").doc_type.value == "receipt"
+    assert read("ELECTRICITY BILL").doc_type.value == "bill"
+    assert read("Please keep your cash receipt safe").doc_type.value == "unknown"
+
+
+def test_number_in_the_title() -> None:
+    assert read("INVOICE CH-66").value("number") == "CH-66"
+    assert read("Invoice: PB 4471 of 21st Sept 2026").value("number") == "PB 4471"
+    assert read("Invoice: PB 4471 of 21st Sept 2026").value("issue_date") == "2026-09-21"
+    for trap in ("INVOICE MAY 2026", "INVOICE PO 7788", "Invoice GBP 450", "INVOICE 2026"):
+        assert "number" not in read("INVOICE\n" + trap).fields
+
+
+def test_letter_like_invoice_is_known_by_its_own_number() -> None:
+    assert read("Invoice number: OG/311\nDear Sam,").doc_type.value == "invoice"
+    trap = "Dear Sam,\nAbout invoice number 311, which is late.\nYours sincerely"
+    assert read(trap).doc_type.value == "letter"
+
+
+def test_bill_ref_and_our_ref() -> None:
+    assert read("ELECTRICITY BILL\nBill ref NE-77120").value("number") == "NE-77120"
+    ref = read("INVOICE\nOur ref  TD-9043").fields["number"]
+    assert ref.value == "TD-9043" and ref.confidence < TRUST
+    assert read("INVOICE\nOur ref  TD-9043\nInvoice No: A-100").value("number") == "A-100"
+
+
+def test_raised_on_and_a_date_beside_the_receipt_number() -> None:
+    assert read("INVOICE\nOur ref TD-9  Raised on 7th April 2026").value("issue_date") == "2026-04-07"
+    assert read("CASH RECEIPT\nReceipt no 5581   13/05/2026 14:32").value("issue_date") == "2026-05-13"
+    assert "issue_date" not in read("CASH RECEIPT\nReceipt no 5581   valid until 13/05/2026").fields
+
+
+def test_due_date_in_a_sentence() -> None:
+    assert read("INVOICE\nQuote the number. Due by 14 July 2026.").value("due_date") == "2026-07-14"
+    trap = "INVOICE\nThank you. Pay by 14 July 2026 for a 5% discount."
+    assert "due_date" not in read(trap).fields
+
+
+def test_total_in_a_sentence() -> None:
+    assert read("INVOICE\nThe amount payable is \u00a3175.00.").value("total") == "175.00"
+    for trap in ("The amount payable is \u00a3175.00 if paid late.", "The amount payable is 175.00."):
+        assert "total" not in read("INVOICE\n" + trap).fields
+
+
+def test_whole_subtotal_and_tax_only_when_they_make_the_total() -> None:
+    good = read("INVOICE\nSub total   16,500\nGST @ 18%   2,970\nGrand total   19,470")
+    assert (good.value("subtotal"), good.value("tax")) == ("16500.00", "2970.00")
+    trap = read("INVOICE\nSub total   16,500\nGST @ 18%   2,970\nGrand total   20,000")
+    assert "subtotal" not in trap.fields and "tax" not in trap.fields
+
+
+def test_whole_and_leader_dot_lines_only_when_they_add_up() -> None:
+    good = read("INVOICE\nStand hire . . . . Rs. 18000/-\nChairs      Rs. 4000/-\n\nTotal    Rs. 22000/-")
+    assert [i.amount for i in good.items] == ["18000.00", "4000.00"]
+    assert not read("INVOICE\nRoom      12\nYear      2026\n\nTotal    Rs. 500/-").items
+
+
+def test_a_tax_invoice_title_does_not_end_the_items() -> None:
+    got = read("Tax Invoice\n\nAudit      12,000\nCabling      4,500\n\nSub total      16,500\nGST      2,970\nTotal      19,470")
+    assert [i.amount for i in got.items] == ["12000.00", "4500.00"]
