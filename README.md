@@ -127,7 +127,7 @@ Also known: only `GBP`, `USD`, `EUR` and `INR` are recognised, and a discount li
 
 ```
 pip install -e ".[dev,mcp]"
-pytest          # 64 tests: rules, sums, the planted instruction, totals, CSV, web server checks, MCP session
+pytest          # 66 tests: rules, sums, the planted instruction, totals, CSV, web server checks, MCP session
 mypy            # strict
 ```
 
