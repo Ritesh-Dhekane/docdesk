@@ -1,0 +1,16 @@
+Larkspur IT Services
+52 Quarry Road, Fenwick
+
+Tax Invoice
+
+Invoice # LS-2026-118   Dated 14 June 2026   PO 778812
+
+Particulars                                  Amount (INR)
+Network audit (2 days)                          12,000
+Patch cabling, 30 points                         4,500
+
+Sub total                                       16,500
+GST @ 18%                                        2,970
+Grand total                                     19,470
+
+Please quote the invoice number when paying. Due by 14 July 2026.

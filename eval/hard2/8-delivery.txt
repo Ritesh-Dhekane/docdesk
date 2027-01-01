@@ -1,0 +1,10 @@
+Pinfold Bakery Wholesale
+Invoice: PB 4471 of 21st Sept 2026
+
+Sourdough loaves      40 @ 2.25      90.00
+Focaccia trays         6 @ 11        66.00
+
+Delivered to 2026 High Street
+Total units 46
+Total due: 156
+All prices in GBP
