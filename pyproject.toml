@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docdesk"
+version = "0.1.0"
+description = "Read invoices, receipts, bills and letters: fields with confidence and evidence, checked sums, and questions with file and page."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ritesh Dhekane" }]
+requires-python = ">=3.11"
+dependencies = ["pypdf>=5.0"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+dev = ["pytest>=8", "mypy>=1.10"]
+
+[project.scripts]
+docdesk = "docdesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+docdesk = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts", "eval"]
+
+[tool.mypy]
+strict = true
+files = ["src", "scripts", "eval"]
