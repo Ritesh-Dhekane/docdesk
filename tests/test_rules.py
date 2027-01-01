@@ -150,3 +150,43 @@ def test_logo_placeholder_is_not_the_supplier(line: str) -> None:
     supplier = analyse_pages([[line, *INVOICE.splitlines()]]).fields["supplier"]
     assert supplier.value == "Acme Test Supplies Ltd"
     assert supplier.confidence < TRUST
+
+
+HEAD = "Acme Test Supplies Ltd\n1 Test Road\nINVOICE\nInvoice No: T-100\nDate: 14 Mar 2026\n"
+
+
+def test_whole_number_total_is_trusted_only_with_support() -> None:
+    bare = analyse_pages(pages(HEAD + "Total                 69")).fields["total"]
+    assert bare.value == "69.00" and bare.confidence < TRUST
+    marked = analyse_pages(pages(HEAD + "Total            Rs 1,500/-")).fields["total"]
+    assert marked.value == "1500.00" and marked.confidence >= TRUST
+    summed = analyse_pages(pages(HEAD + "Widgets          69.00\nTotal            69")).fields["total"]
+    assert summed.confidence >= TRUST
+    for trap in ("Total items 12", "Total for 2026", "Total hours: 16 approx"):
+        assert "total" not in analyse_pages(pages(HEAD + trap)).fields
+
+
+def test_amount_payable_is_a_total_but_not_in_a_sentence() -> None:
+    assert analyse_pages(pages(HEAD + "Amount payable      GBP 120.00")).value("total") == "120.00"
+    for trap in ("Amount payable within 30 days", "Amount payable after 30 days, late fee GBP 15.00"):
+        assert "total" not in analyse_pages(pages(HEAD + trap)).fields
+
+
+def test_date_with_of() -> None:
+    assert str((find_date("3rd of March 2026") or [None])[0]) == "2026-03-03"
+    assert find_date("3 copies of March 2026") is None
+
+
+def test_date_on_the_same_line_as_the_number() -> None:
+    def issued(line: str) -> str | None:
+        return analyse_pages(pages(HEAD.replace("Date: 14 Mar 2026", line))).value("issue_date")
+
+    assert issued("Invoice No: T-100        Date: 2026-03-01") == "2026-03-01"
+    assert issued("Invoice No: T-100        Delivery date: 2026-03-01") is None
+
+
+def test_rs_amounts_and_a_table_with_no_header() -> None:
+    body = "Paper reams          Rs 1,500.00\nTotal      Rs 1,500.00\nCash tendered      Rs 2,000.00"
+    assert [i.amount for i in analyse_pages(pages(HEAD + body)).items] == ["1500.00"]
+    trap = "Old balance      10.00\nThank you for the order\nWidgets      5.00\nTotal      5.00"
+    assert [i.amount for i in analyse_pages(pages(HEAD + trap)).items] == ["5.00"]

@@ -9,7 +9,7 @@ docdesk works on your computer with rules first. A language model is an optional
 - [README](README.md): full documentation
 - [Use](README.md#use): add a folder, review, ask, export, serve
 - [How it decides](README.md#how-it-decides): confidence, sum checks, what is never guessed
-- [Evaluation](README.md#evaluation): tuning and held-out accuracy, and what fails
+- [Evaluation](README.md#evaluation): tuning and held-out accuracy, two sets of awkward texts, and what fails
 - [MCP server](README.md#mcp-server): the four read-only tools
 
 ## Author

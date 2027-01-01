@@ -76,7 +76,7 @@ def parse_amount(text: str) -> Decimal | None:
 DATE_PATTERNS = [
     (re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b"), "iso"),
     (re.compile(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})\b"), "numeric"),
-    (re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})\b"), "dmy-name"),
+    (re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?(?:\s+of)?\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})\b"), "dmy-name"),
     (re.compile(r"\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,\s+(\d{4})\b"), "mdy-name"),
 ]
 
@@ -124,6 +124,8 @@ NUMBER_LABELS = {
 NUMBER_VALUE = r"(?=[A-Z0-9/._-]*\d)[A-Z0-9][A-Z0-9/._-]{2,}"
 ISSUE_LABEL = r"(?:invoice\s+date|date\s+of\s+issue|issue\s+date|issued|bill\s+date|statement\s+date|receipt\s+date|date)"
 DUE_LABEL = r"(?:due\s+date|payment\s+due(?:\s+by)?|due\s+by|due|pay\s+by|payable\s+by)"
+# an invoice or receipt number that may share the line with a date
+NUMBER_FIRST = r"(?:(?:invoice|receipt|bill|statement)\s*(?:number|num|no\.?|#)\s*[:#.\-]?\s*\S+\s{2,})?"
 SUPPLIER_LABEL = r"(?:from|supplier|vendor|sold\s+by|issued\s+by|billed\s+from)"
 
 
@@ -144,7 +146,7 @@ def _labelled(pages: Pages, label: str, value: str, flags: int = re.I) -> tuple[
 def _date_field(pages: Pages, label: str) -> Field | None:
     for p, lines in enumerate(pages, 1):
         for n, line in enumerate(lines, 1):
-            m = re.match(rf"^\s*{label}\s*[:.\-]?\s*(?=\S)", line, re.I)
+            m = re.match(rf"^\s*{NUMBER_FIRST}{label}\s*[:.\-]?\s*(?=\S)", line, re.I)
             if m and (found := find_date(line[m.end():])):
                 day, confidence, start, end = found
                 offset = m.end()
@@ -197,7 +199,10 @@ def _number(pages: Pages, kind: str) -> Field | None:
 
 # --- money --------------------------------------------------------------------------------------------------------
 
-TOTAL = r"(?:total\s+amount\s+due|total\s+due|total\s+paid|grand\s+total|amount\s+to\s+pay|amount\s+due|balance\s+due|total)"
+MARK = rf"(?:£|\$|€|₹|Rs\.?|(?:{'|'.join(CODES)})\b)"  # a currency symbol or code
+# "amount payable" counts only with the amount right after it, not in "amount payable within 30 days ..."
+PAYABLE = rf"(?:total\s+)?amount\s+payable(?=\s*[:\-]?\s*{MARK}?\s*\d[\d.,]*(?:\s*/-)?\s*(?:[A-Z]{{3}})?\s*$)"
+TOTAL = rf"(?:{PAYABLE}|total\s+amount\s+due|total\s+due|total\s+paid|grand\s+total|amount\s+to\s+pay|amount\s+due|balance\s+due|total)"
 SUBTOTAL = r"(?:sub\s*-?\s*total|net\s+total|total\s+before\s+tax|total\s+excl\w*\.?(?:\s+\w+)?)"
 TAX = r"(?:vat|gst|sales\s+tax|mwst|tax(?:\s+included)?)"
 
@@ -223,6 +228,22 @@ def _money_field(pages: Pages, label: str, last: bool = True) -> tuple[Field, st
         return None
     amount, place, hint = found[-1] if last else found[0]
     return Field(f"{amount:.2f}", 0.95, place), hint
+
+
+def _whole_total(pages: Pages) -> tuple[Field, str] | None:
+    """A total with no decimals: the line must hold only the label, a currency and the number.
+    Without a currency it could be a count or a year, so it is not trusted unless the sums confirm it."""
+    pattern = re.compile(rf"^\s*{TOTAL}\s*[:\-]?\s*(?P<cur>{MARK})?\s*(?P<amt>\d+(?:,\d{{2,3}})*)(?:\s*/-)?"
+                         rf"\s*(?P<cur2>{'|'.join(CODES)})?\s*$", re.I)
+    found = [(m, Place(p, n, m.start("amt"), m.end("amt")))
+             for p, lines in enumerate(pages, 1) for n, line in enumerate(lines, 1) if (m := pattern.match(line))]
+    if not found:
+        return None
+    m, place = ([f for f in found if f[0]["cur"] or f[0]["cur2"]] or found)[-1]
+    hint = (m["cur"] or m["cur2"] or "").upper()
+    amount = Decimal(m["amt"].replace(",", ""))
+    note = "" if hint else "written with no decimals and no currency"
+    return Field(f"{amount:.2f}", 0.85 if hint else 0.6, place, note=note), hint
 
 
 def _tax_field(pages: Pages) -> Field | None:
@@ -266,6 +287,9 @@ def _items(pages: Pages) -> list[LineItem]:
         rules = 0
         pending: tuple[str, int] | None = None
         headed = any(HEADER.match(line) for line in lines)  # receipts have no header: rules frame the items
+        if not headed and not any(RULE.match(line) for line in lines):
+            items += _items_above_total(lines, p)
+            continue
         for n, line in enumerate(lines, 1):
             if not in_table:
                 in_table = bool(HEADER.match(line)) if headed else bool(RULE.match(line))
@@ -294,8 +318,21 @@ def _items(pages: Pages) -> list[LineItem]:
     return items
 
 
+def _items_above_total(lines: list[str], page: int) -> list[LineItem]:
+    """A table with no header and no ruled lines: the unbroken run of item rows just above the first total."""
+    end = next((i for i, line in enumerate(lines) if TABLE_END.match(line)), 0)
+    items: list[LineItem] = []
+    for i in range(end - 1, -1, -1):
+        if item := _item_from_columns(lines[i], page, i + 1):
+            items.insert(0, item)
+        elif items or lines[i].strip():
+            break
+    return items
+
+
 def _item_from_columns(line: str, page: int, number: int) -> LineItem | None:
     columns = [c for c in re.split(r"\s{2,}", line.strip()) if c]
+    columns[1:] = [re.sub(r"^Rs\.?\s*(?=\d)", "", c) for c in columns[1:]]
     if len(columns) < 2 or not all(NUMERIC.match(c) for c in columns[1:]) or len(columns) > 4:
         return None
     numbers = columns[1:]
@@ -341,7 +378,7 @@ def extract_fields(pages: Pages) -> Extraction:
     if t in ("invoice", "bill") and (due := _date_field(pages, DUE_LABEL)):
         fields["due_date"] = due
     if t in ("invoice", "receipt", "bill"):
-        total = _money_field(pages, TOTAL)
+        total = _money_field(pages, TOTAL) or _whole_total(pages)
         if total:
             fields["total"] = total[0]
         if sub := _money_field(pages, SUBTOTAL):
