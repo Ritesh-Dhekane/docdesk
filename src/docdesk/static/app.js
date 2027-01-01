@@ -182,7 +182,7 @@ async function upload(files) {
       if (files.length === 1) select(doc.id);
     } catch (e) {
       li.className = "bad";
-      li.textContent = `${file.name}: ${e.message}`;
+      li.textContent = e.message.startsWith(file.name) ? e.message : `${file.name}: ${e.message}`;
     }
   }
 }
