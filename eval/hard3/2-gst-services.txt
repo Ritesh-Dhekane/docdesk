@@ -1,0 +1,20 @@
+KIRAN CATERING SERVICES
+Plot 19, MIDC Road, Nashik - 422007
+GSTIN 27ABCPK4321L1ZQ | Phone 0253 2451 880
+
+Invoice # KCS-188
+Invoice Date : 11 Sep 2026
+Due on : 25 Sep 2026
+
+Bill To: Meridian Tutorials
+
+Description                          Amount (Rs)
+Lunch boxes, 120 nos @ 150/-         18,000/-
+Tea and snacks                        2,400/-
+
+Sub Total                            20,400/-
+CGST 2.5%                               510/-
+SGST 2.5%                               510/-
+Grand Total                          21,420/-
+Advance received                      5,000/-
+Balance payable                      16,420/-

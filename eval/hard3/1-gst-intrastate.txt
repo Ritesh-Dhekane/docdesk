@@ -1,0 +1,19 @@
+Vaidehi Electricals Private Limited
+Shop 4, Laxmi Market, Karve Road, Pune 411004
+GSTIN: 27AABCV1234F1Z5        Mob: 98220 41733
+
+                         TAX INVOICE
+Bill No.: VE/26-27/0412                      Dated: 04-08-2026
+Buyer: Suyog Housing Society      Buyer GSTIN: 27AAATS5678K1ZP
+PO No: 2026/77
+
+Sl  Particulars                 HSN     Qty    Rate      Amount
+1   LED tube light 20W          9405    24     210.00    5,040.00
+2   Modular switch board        8536    6      450.00    2,700.00
+
+                                  Taxable Value        7,740.00
+                                  CGST @ 9%              696.60
+                                  SGST @ 9%              696.60
+                                  Round Off               -0.20
+                                  Invoice Value       Rs. 9,133.00
+Rupees Nine Thousand One Hundred Thirty Three Only

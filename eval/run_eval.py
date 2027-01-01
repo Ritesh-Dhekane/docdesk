@@ -1,6 +1,6 @@
 """Measure field accuracy against eval/labels.json.
 
-    python eval/run_eval.py tuning|heldout|all|hard|hard2 [--show]
+    python eval/run_eval.py tuning|heldout|all|hard|hard2|hard3 [--show]
 
 --show prints every wrong or missing field. Nothing is tuned here; this only reports.
 """
@@ -25,7 +25,7 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
     which = sys.argv[1] if len(sys.argv) > 1 else "tuning"
     show = "--show" in sys.argv
-    hard = which in ("hard", "hard2")  # small sets of awkward hand-written texts
+    hard = which in ("hard", "hard2", "hard3")  # small sets of awkward hand-written texts
     folder = HERE / (which if hard else "samples")
     labels: dict[str, dict[str, Any]] = json.loads((folder if hard else HERE).joinpath("labels.json").read_text(encoding="utf-8"))
     chosen = {k: v for k, v in labels.items() if hard or which == "all" or v["split"] == which}
