@@ -192,7 +192,7 @@
     "amount": "103.90"
    }
   ],
-  "should_review": false
+  "should_review": true
  },
  "heldout/09-receipt-fenwick.pdf": {
   "split": "heldout",
@@ -639,7 +639,7 @@
     "amount": "1302.88"
    }
   ],
-  "should_review": false
+  "should_review": true
  },
  "heldout/27-letter-greywater.txt": {
   "split": "heldout",

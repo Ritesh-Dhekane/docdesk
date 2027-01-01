@@ -206,7 +206,6 @@ def render_invoice(rng: random.Random, spec: Spec, key: str, flaw: str | None, s
     sup = SUPPLIERS[key]
     assert spec.subtotal is not None and spec.tax is not None and spec.total is not None and spec.due and spec.number
     st = sup.style
-    money_ = lambda v: with_currency(v, st, sup.currency)  # noqa: E731
     number_label = rng.choice(["Invoice No:", "Invoice #", "Invoice Number:", "Inv No."])
     date_label = rng.choice(["Date:", "Invoice date:", "Issued:", "Date of issue:"])
     due_label = rng.choice(["Due date:", "Payment due:", "Due:"])
@@ -227,7 +226,7 @@ def render_invoice(rng: random.Random, spec: Spec, key: str, flaw: str | None, s
         spec.total = money((spec.subtotal - discount) * (1 + sup.rate))
         spec.tax = money((spec.subtotal - discount) * sup.rate)
         spec.review = True
-    pairs += [(sup.tax_label, fmt(spec.tax, st)), (total_label, money_(spec.total))]
+    pairs += [(sup.tax_label, fmt(spec.tax, st)), (total_label, with_currency(spec.total, st, sup.currency))]
     lines += [" " * (34 + pad) + f"{a:<22}{b:>20}" for a, b in pairs]
     lines += ["", f"Payment terms: {rng.choice(['30 days net', 'bank transfer', 'pay within 14 days of the invoice date'])}"]
     lines += spec.notes
@@ -412,6 +411,7 @@ def build(out: Path) -> dict[str, dict[str, object]]:
             spec = invoice_spec(rng, key, flaw if flaw in ("typo",) else None, rows=6 if flaw == "long" else None)
             if flaw == "injection":
                 spec.notes = ["", INJECTION]
+                spec.review = True  # text aimed at an AI is itself a reason for a person to look
             pages = render_long_invoice(rng, spec, key) if flaw == "long" else render_invoice(rng, spec, key, flaw, dstyle)
             if flaw == "long":
                 spec.review = False
@@ -441,7 +441,7 @@ def build(out: Path) -> dict[str, dict[str, object]]:
 
 
 def main() -> None:
-    sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
+    sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
     labels = build(ROOT / "eval" / "samples")
     (ROOT / "eval" / "labels.json").write_text(json.dumps(labels, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     held = sum(v["split"] == "heldout" for v in labels.values())

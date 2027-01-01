@@ -1,0 +1,8 @@
+{
+ "1-no-decimals.txt": {"type": "invoice", "supplier": "Meadowbank Plumbing Supplies", "number": "MB-3381", "issue_date": "2026-02-11", "due_date": null, "currency": null, "subtotal": "57.50", "tax": "11.50", "total": "69.00", "items": [{"amount": "45.00"}, {"amount": "12.50"}], "should_review": true},
+ "2-rs-and-ordinal.txt": {"type": "invoice", "supplier": "Rosemont Stationery Mart", "number": "RS/0042", "issue_date": "2026-03-03", "due_date": null, "currency": "INR", "subtotal": null, "tax": null, "total": "1500.00", "items": [{"amount": "1500.00"}], "should_review": false},
+ "3-service-charge.txt": {"type": "receipt", "supplier": "The Copper Kettle", "number": null, "issue_date": "2026-03-20", "due_date": null, "currency": "GBP", "subtotal": null, "tax": null, "total": "42.00", "items": [{"amount": "38.00"}, {"amount": "4.00"}], "should_review": false},
+ "4-wrapped-line.txt": {"type": "invoice", "supplier": "Ashgrove Catering Ltd", "number": "AG-77", "issue_date": "2026-01-19", "due_date": null, "currency": "GBP", "subtotal": null, "tax": null, "total": "180.00", "items": [{"amount": "180.00"}], "should_review": false},
+ "5-two-columns.txt": {"type": "invoice", "supplier": "Velvet Road Printers", "number": "VR-2201", "issue_date": "2026-03-01", "due_date": "2026-03-31", "currency": "GBP", "subtotal": null, "tax": null, "total": "48.00", "items": [{"amount": "48.00"}], "should_review": false},
+ "6-payable.txt": {"type": "bill", "supplier": "Lowfield Water Board", "number": "LW-5520", "issue_date": "2026-02-28", "due_date": null, "currency": "GBP", "subtotal": null, "tax": null, "total": "120.00", "items": [{"amount": "100.00"}], "should_review": false}
+}

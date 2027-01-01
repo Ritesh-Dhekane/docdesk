@@ -1,0 +1,14 @@
+[ LOGO ]
+Meadowbank Plumbing Supplies
+4 Canal Street, Oldbridge
+
+INVOICE
+Invoice No: MB-3381
+Date: 2026-02-11
+
+Description                      Qty     Price     Amount
+Copper pipe 15mm                  10      4.50      45.00
+Isolation valve                    2      6.25      12.50
+                                 Subtotal            57.50
+                                 VAT (20%)           11.50
+                                 Total                  69

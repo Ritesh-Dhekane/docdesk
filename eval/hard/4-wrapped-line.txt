@@ -1,0 +1,11 @@
+Ashgrove Catering Ltd
+1 Mill Lane
+
+INVOICE
+Invoice No: AG-77
+Date: 2026-01-19
+
+Description                      Qty     Price     Amount
+Buffet for the quarterly staff
+meeting, vegetarian options        1    180.00     180.00
+Total                                        GBP 180.00
