@@ -1,0 +1,83 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 781 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+50 790 Td
+(Harbour Lane Stationers) Tj T*
+(14 Harbour Lane) Tj T*
+(Westmouth WM2 4TR) Tj T*
+() Tj T*
+(INVOICE) Tj T*
+() Tj T*
+(Invoice No: INV-2026-580) Tj T*
+(Date: 7 March 2026) Tj T*
+(Due date: 21 April 2026) Tj T*
+() Tj T*
+(Bill to: Fernhill Accounting Office) Tj T*
+() Tj T*
+(Description                                Qty     Unit price         Amount) Tj T*
+(----------------------------------------------------------------------------) Tj T*
+(Ballpoint pens, box of 50                    4           8.17          32.68) Tj T*
+(Lever arch files                             2           3.19           6.38) Tj T*
+(Desk organiser, oak                          6          20.28         121.68) Tj T*
+() Tj T*
+(Continued on next page \(page 1 of 2\)) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 879 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+50 790 Td
+(Harbour Lane Stationers) Tj T*
+(INVOICE \(page 2 of 2\)) Tj T*
+() Tj T*
+(Description                                Qty     Unit price         Amount) Tj T*
+(----------------------------------------------------------------------------) Tj T*
+(Printer toner, black                         4          42.86         171.44) Tj T*
+(Sticky notes, pack of 12                     4           4.74          18.96) Tj T*
+(A4 copier paper, box of 5 reams              2          20.29          40.58) Tj T*
+(----------------------------------------------------------------------------) Tj T*
+() Tj T*
+(                                  Subtotal                            391.72) Tj T*
+(                                  VAT \(20%\)                            78.34) Tj T*
+(                                  Total due                          £470.06) Tj T*
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000216 00000 n 
+0000000342 00000 n 
+0000001174 00000 n 
+0000001300 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2230
+%%EOF

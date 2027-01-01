@@ -1,0 +1,61 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1154 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+50 790 Td
+(Lakeside Software Licences GmbH) Tj T*
+(Seestrasse 41) Tj T*
+(88045 Friedrichsburg) Tj T*
+(VAT reg: GB842407484) Tj T*
+() Tj T*
+(Invoice) Tj T*
+() Tj T*
+(Invoice No: INV-2026-222) Tj T*
+(Invoice date: 08/04/2026) Tj T*
+(Due: 08/05/2026) Tj T*
+() Tj T*
+(Bill to: Fernhill Accounting Office) Tj T*
+() Tj T*
+(Description                                Qty     Unit price         Amount) Tj T*
+(----------------------------------------------------------------------------) Tj T*
+(Accounting suite, annual seat                4         203,63         814,52) Tj T*
+(Backup service, monthly                      5          12,06          60,30) Tj T*
+(Support plan, quarterly                      3          79,20         237,60) Tj T*
+(----------------------------------------------------------------------------) Tj T*
+() Tj T*
+(                                  Subtotal                          1.112,42) Tj T*
+(                                  MwSt 19%                            211,36) Tj T*
+(                                  Total due                     1.323,78 EUR) Tj T*
+() Tj T*
+(Payment terms: 30 days net) Tj T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000210 00000 n 
+0000000336 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1542
+%%EOF

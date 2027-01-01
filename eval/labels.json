@@ -1,0 +1,735 @@
+{
+ "tuning/01-invoice-harbour.pdf": {
+  "split": "tuning",
+  "type": "invoice",
+  "supplier": "Harbour Lane Stationers",
+  "number": "QP/9930",
+  "issue_date": "2026-03-13",
+  "due_date": "2026-04-27",
+  "currency": "GBP",
+  "subtotal": "275.88",
+  "tax": "55.18",
+  "total": "331.06",
+  "items": [
+   {
+    "description": "Lever arch files",
+    "amount": "2.14"
+   },
+   {
+    "description": "Printer toner, black",
+    "amount": "187.47"
+   },
+   {
+    "description": "Sticky notes, pack of 12",
+    "amount": "25.30"
+   },
+   {
+    "description": "Ballpoint pens, box of 50",
+    "amount": "60.97"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/02-receipt-corner.pdf": {
+  "split": "tuning",
+  "type": "receipt",
+  "supplier": "Corner Loaf Bakery",
+  "number": "90494",
+  "issue_date": "2026-04-21",
+  "due_date": null,
+  "currency": "GBP",
+  "subtotal": null,
+  "tax": "4.75",
+  "total": "28.52",
+  "items": [
+   {
+    "description": "Almond croissant",
+    "amount": "11.40"
+   },
+   {
+    "description": "Filter coffee",
+    "amount": "17.12"
+   }
+  ],
+  "should_review": false
+ },
+ "heldout/03-bill-greywater.pdf": {
+  "split": "heldout",
+  "type": "bill",
+  "supplier": "Greywater Energy Supply",
+  "number": "A222138",
+  "issue_date": "2026-01-06",
+  "due_date": "2026-01-27",
+  "currency": "GBP",
+  "subtotal": "235.94",
+  "tax": "47.19",
+  "total": "283.13",
+  "items": [
+   {
+    "description": "Electricity used, 812 kWh at 0.2450",
+    "amount": "206.13"
+   },
+   {
+    "description": "Standing charge, 31 days",
+    "amount": "29.81"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/04-invoice-quillon.pdf": {
+  "split": "tuning",
+  "type": "invoice",
+  "supplier": "Quillon Print Works Ltd",
+  "number": "QP/9914",
+  "issue_date": "2026-01-10",
+  "due_date": "2026-02-09",
+  "currency": "GBP",
+  "subtotal": "209.08",
+  "tax": "41.82",
+  "total": "250.90",
+  "items": [
+   {
+    "description": "Flyers A5, 1000",
+    "amount": "96.32"
+   },
+   {
+    "description": "Business cards, box of 250",
+    "amount": "112.76"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/05-letter-westmouth.pdf": {
+  "split": "tuning",
+  "type": "letter",
+  "supplier": "Westmouth Borough Council",
+  "number": "EDA/180",
+  "issue_date": "2026-04-23",
+  "due_date": null,
+  "currency": null,
+  "subtotal": null,
+  "tax": null,
+  "total": null,
+  "items": [],
+  "should_review": false
+ },
+ "heldout/06-invoice-maplecrest.pdf": {
+  "split": "heldout",
+  "type": "invoice",
+  "supplier": "Maplecrest Office Furniture Inc.",
+  "number": "QP/5370",
+  "issue_date": "2026-03-22",
+  "due_date": "2026-04-05",
+  "currency": "USD",
+  "subtotal": "1608.64",
+  "tax": "128.69",
+  "total": "1737.33",
+  "items": [
+   {
+    "description": "Monitor arm",
+    "amount": "236.40"
+   },
+   {
+    "description": "Height-adjustable desk",
+    "amount": "1372.24"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/07-bill-clearbrook.pdf": {
+  "split": "tuning",
+  "type": "bill",
+  "supplier": "Clearbrook Water Company",
+  "number": "ST219358",
+  "issue_date": "2026-03-27",
+  "due_date": "2026-04-17",
+  "currency": "GBP",
+  "subtotal": "144.70",
+  "tax": "28.94",
+  "total": "173.64",
+  "items": [
+   {
+    "description": "Water supplied, 44 cubic metres",
+    "amount": "65.71"
+   },
+   {
+    "description": "Sewerage, 44 cubic metres",
+    "amount": "61.76"
+   },
+   {
+    "description": "Meter charge",
+    "amount": "17.23"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/08-invoice-brindle.pdf": {
+  "split": "tuning",
+  "type": "invoice",
+  "supplier": "Brindle & Moss Catering",
+  "number": "INV-2026-255",
+  "issue_date": "2026-04-11",
+  "due_date": "2026-05-11",
+  "currency": "GBP",
+  "subtotal": "375.70",
+  "tax": "75.14",
+  "total": "450.84",
+  "items": [
+   {
+    "description": "Working lunch platter, per head",
+    "amount": "60.42"
+   },
+   {
+    "description": "Coffee and tea service",
+    "amount": "105.36"
+   },
+   {
+    "description": "Pastry selection, dozen",
+    "amount": "106.02"
+   },
+   {
+    "description": "Waiting staff, per hour",
+    "amount": "103.90"
+   }
+  ],
+  "should_review": false
+ },
+ "heldout/09-receipt-fenwick.pdf": {
+  "split": "heldout",
+  "type": "receipt",
+  "supplier": "Fenwick Stationery Store",
+  "number": "09153",
+  "issue_date": "2026-01-24",
+  "due_date": null,
+  "currency": "GBP",
+  "subtotal": null,
+  "tax": "12.42",
+  "total": "74.53",
+  "items": [
+   {
+    "description": "Envelopes DL, 50",
+    "amount": "13.00"
+   },
+   {
+    "description": "Whiteboard markers, 4 pack",
+    "amount": "38.22"
+   },
+   {
+    "description": "Stapler",
+    "amount": "23.31"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/10-invoice-lakeside.pdf": {
+  "split": "tuning",
+  "type": "invoice",
+  "supplier": "Lakeside Software Licences GmbH",
+  "number": "INV-2026-222",
+  "issue_date": "2026-04-08",
+  "due_date": "2026-05-08",
+  "currency": "EUR",
+  "subtotal": "1112.42",
+  "tax": "211.36",
+  "total": "1323.78",
+  "items": [
+   {
+    "description": "Accounting suite, annual seat",
+    "amount": "814.52"
+   },
+   {
+    "description": "Backup service, monthly",
+    "amount": "60.30"
+   },
+   {
+    "description": "Support plan, quarterly",
+    "amount": "237.60"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/11-letter-aldous.pdf": {
+  "split": "tuning",
+  "type": "letter",
+  "supplier": "Aldous & Penn Solicitors",
+  "number": "CCH/509",
+  "issue_date": "2026-03-09",
+  "due_date": null,
+  "currency": null,
+  "subtotal": null,
+  "tax": null,
+  "total": null,
+  "items": [],
+  "should_review": false
+ },
+ "heldout/12-invoice-tallow.pdf": {
+  "split": "heldout",
+  "type": "invoice",
+  "supplier": "Tallow Street Cleaning Services",
+  "number": "INV-2026-152",
+  "issue_date": "2026-03-02",
+  "due_date": "2026-04-16",
+  "currency": "GBP",
+  "subtotal": "911.26",
+  "tax": "164.03",
+  "total": "984.16",
+  "items": [
+   {
+    "description": "Window cleaning",
+    "amount": "76.86"
+   },
+   {
+    "description": "Office clean, weekly",
+    "amount": "684.40"
+   },
+   {
+    "description": "Carpet shampoo, per room",
+    "amount": "150.00"
+   }
+  ],
+  "should_review": true
+ },
+ "tuning/13-receipt-oakley.pdf": {
+  "split": "tuning",
+  "type": "receipt",
+  "supplier": "Oakley Hardware",
+  "number": "24327",
+  "issue_date": "2026-04-17",
+  "due_date": null,
+  "currency": "USD",
+  "subtotal": null,
+  "tax": "16.97",
+  "total": "229.15",
+  "items": [
+   {
+    "description": "Extension lead, 4 way",
+    "amount": "74.83"
+   },
+   {
+    "description": "Door stop",
+    "amount": "29.12"
+   },
+   {
+    "description": "Screwdriver set",
+    "amount": "125.20"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/14-invoice-rosevale.pdf": {
+  "split": "tuning",
+  "type": "invoice",
+  "supplier": "Rosevale Traders",
+  "number": "QP/4769",
+  "issue_date": "2026-03-03",
+  "due_date": "2026-03-17",
+  "currency": "INR",
+  "subtotal": "21163.26",
+  "tax": "3809.39",
+  "total": "24972.65",
+  "items": [
+   {
+    "description": "Packing tape, carton of 36",
+    "amount": "4394.56"
+   },
+   {
+    "description": "Steel rack, 4 shelf",
+    "amount": "13618.90"
+   },
+   {
+    "description": "Cardboard boxes, bundle of 20",
+    "amount": "3149.80"
+   }
+  ],
+  "should_review": false
+ },
+ "heldout/15-bill-kestrel.pdf": {
+  "split": "heldout",
+  "type": "bill",
+  "supplier": "Kestrel Broadband",
+  "number": "A191389",
+  "issue_date": "2026-03-21",
+  "due_date": "2026-04-11",
+  "currency": "GBP",
+  "subtotal": "71.35",
+  "tax": "14.27",
+  "total": "85.62",
+  "items": [
+   {
+    "description": "Business fibre 500, monthly",
+    "amount": "59.04"
+   },
+   {
+    "description": "Static address",
+    "amount": "12.31"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/16-invoice-harbour.pdf": {
+  "split": "tuning",
+  "type": "invoice",
+  "supplier": "Harbour Lane Stationers",
+  "number": "INV-2026-580",
+  "issue_date": "2026-03-07",
+  "due_date": "2026-04-21",
+  "currency": "GBP",
+  "subtotal": "391.72",
+  "tax": "78.34",
+  "total": "470.06",
+  "items": [
+   {
+    "description": "Ballpoint pens, box of 50",
+    "amount": "32.68"
+   },
+   {
+    "description": "Lever arch files",
+    "amount": "6.38"
+   },
+   {
+    "description": "Desk organiser, oak",
+    "amount": "121.68"
+   },
+   {
+    "description": "Printer toner, black",
+    "amount": "171.44"
+   },
+   {
+    "description": "Sticky notes, pack of 12",
+    "amount": "18.96"
+   },
+   {
+    "description": "A4 copier paper, box of 5 reams",
+    "amount": "40.58"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/17-letter-brightside.pdf": {
+  "split": "tuning",
+  "type": "letter",
+  "supplier": "Brightside Insurance Services",
+  "number": "FGF/652",
+  "issue_date": "2026-04-14",
+  "due_date": null,
+  "currency": null,
+  "subtotal": null,
+  "tax": null,
+  "total": null,
+  "items": [],
+  "should_review": false
+ },
+ "heldout/18-receipt-little.pdf": {
+  "split": "heldout",
+  "type": "receipt",
+  "supplier": "Little Teapot Cafe",
+  "number": "13940",
+  "issue_date": "2026-02-17",
+  "due_date": null,
+  "currency": "GBP",
+  "subtotal": null,
+  "tax": "13.32",
+  "total": "79.90",
+  "items": [
+   {
+    "description": "Club sandwich",
+    "amount": "51.31"
+   },
+   {
+    "description": "Toasted teacake",
+    "amount": "8.13"
+   },
+   {
+    "description": "Soup of the day",
+    "amount": "20.46"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/19-invoice-pinewood.pdf": {
+  "split": "tuning",
+  "type": "invoice",
+  "supplier": "Pinewood Courier Co.",
+  "number": "45628",
+  "issue_date": "2026-02-24",
+  "due_date": "2026-03-26",
+  "currency": "USD",
+  "subtotal": "59.21",
+  "tax": "4.74",
+  "total": "63.95",
+  "items": [
+   {
+    "description": "Signed-for surcharge",
+    "amount": "2.57"
+   },
+   {
+    "description": "Same-day delivery, zone 1",
+    "amount": "56.64"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/20-bill-sundial.pdf": {
+  "split": "tuning",
+  "type": "bill",
+  "supplier": "Sundial Telecom Ltd",
+  "number": "ST668662",
+  "issue_date": "2026-04-06",
+  "due_date": "2026-04-27",
+  "currency": "GBP",
+  "subtotal": "92.39",
+  "tax": "18.48",
+  "total": "110.87",
+  "items": [
+   {
+    "description": "Handset line rental, 4 lines",
+    "amount": "50.56"
+   },
+   {
+    "description": "Call charges",
+    "amount": "20.08"
+   },
+   {
+    "description": "Mobile data bundle",
+    "amount": "21.75"
+   }
+  ],
+  "should_review": false
+ },
+ "heldout/21-invoice-quillon.pdf": {
+  "split": "heldout",
+  "type": "invoice",
+  "supplier": "Quillon Print Works Ltd",
+  "number": "INV-2026-658",
+  "issue_date": "2026-03-10",
+  "due_date": "2026-04-09",
+  "currency": "GBP",
+  "subtotal": "605.44",
+  "tax": "121.09",
+  "total": "736.53",
+  "items": [
+   {
+    "description": "Business cards, box of 250",
+    "amount": "200.52"
+   },
+   {
+    "description": "Letterheads, 500 sheets",
+    "amount": "203.37"
+   },
+   {
+    "description": "Roll-up banner",
+    "amount": "124.98"
+   },
+   {
+    "description": "Flyers A5, 1000",
+    "amount": "76.57"
+   }
+  ],
+  "should_review": true
+ },
+ "tuning/22-letter-harbour.pdf": {
+  "split": "tuning",
+  "type": "letter",
+  "supplier": "Harbour Lane Stationers",
+  "number": "DBE/467",
+  "issue_date": "2026-01-28",
+  "due_date": null,
+  "currency": null,
+  "subtotal": null,
+  "tax": null,
+  "total": null,
+  "items": [],
+  "should_review": false
+ },
+ "tuning/23-invoice-brindle.pdf": {
+  "split": "tuning",
+  "type": "invoice",
+  "supplier": "Brindle & Moss Catering",
+  "number": "45732",
+  "issue_date": "2026-03-12",
+  "due_date": "2026-04-11",
+  "currency": "GBP",
+  "subtotal": "428.54",
+  "tax": "85.71",
+  "total": "514.25",
+  "items": [
+   {
+    "description": "Waiting staff, per hour",
+    "amount": "143.60"
+   },
+   {
+    "description": "Working lunch platter, per head",
+    "amount": "83.76"
+   },
+   {
+    "description": "Coffee and tea service",
+    "amount": "201.18"
+   }
+  ],
+  "should_review": false
+ },
+ "heldout/24-receipt-corner.txt": {
+  "split": "heldout",
+  "type": "receipt",
+  "supplier": "Corner Loaf Bakery",
+  "number": null,
+  "issue_date": "2026-04-18",
+  "due_date": null,
+  "currency": "GBP",
+  "subtotal": null,
+  "tax": "3.32",
+  "total": "19.94",
+  "items": [
+   {
+    "description": "Filter coffee",
+    "amount": "13.10"
+   },
+   {
+    "description": "Sourdough loaf",
+    "amount": "6.84"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/25-bill-greywater.txt": {
+  "split": "tuning",
+  "type": "bill",
+  "supplier": "Greywater Energy Supply",
+  "number": "A317461",
+  "issue_date": "2026-04-16",
+  "due_date": "2026-05-07",
+  "currency": "GBP",
+  "subtotal": "233.25",
+  "tax": "46.65",
+  "total": "279.90",
+  "items": [
+   {
+    "description": "Electricity used, 812 kWh at 0.2450",
+    "amount": "199.81"
+   },
+   {
+    "description": "Standing charge, 31 days",
+    "amount": "33.44"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/26-invoice-maplecrest.pdf": {
+  "split": "tuning",
+  "type": "invoice",
+  "supplier": "Maplecrest Office Furniture Inc.",
+  "number": "58680",
+  "issue_date": "2026-01-22",
+  "due_date": "2026-02-21",
+  "currency": "USD",
+  "subtotal": "1980.47",
+  "tax": "158.44",
+  "total": "2138.91",
+  "items": [
+   {
+    "description": "Monitor arm",
+    "amount": "292.39"
+   },
+   {
+    "description": "Filing cabinet, 3 drawer",
+    "amount": "385.20"
+   },
+   {
+    "description": "Task chair, mesh back",
+    "amount": "1302.88"
+   }
+  ],
+  "should_review": false
+ },
+ "heldout/27-letter-greywater.txt": {
+  "split": "heldout",
+  "type": "letter",
+  "supplier": "Greywater Energy Supply",
+  "number": "DBF/815",
+  "issue_date": "2026-02-19",
+  "due_date": null,
+  "currency": null,
+  "subtotal": null,
+  "tax": null,
+  "total": null,
+  "items": [],
+  "should_review": false
+ },
+ "tuning/28-invoice-tallow.txt": {
+  "split": "tuning",
+  "type": "invoice",
+  "supplier": "Tallow Street Cleaning Services",
+  "number": "54168",
+  "issue_date": "2026-04-12",
+  "due_date": "2026-05-12",
+  "currency": "GBP",
+  "subtotal": "784.53",
+  "tax": "156.91",
+  "total": "941.44",
+  "items": [
+   {
+    "description": "Carpet shampoo, per room",
+    "amount": "354.48"
+   },
+   {
+    "description": "Window cleaning",
+    "amount": "212.17"
+   },
+   {
+    "description": "Office clean, weekly",
+    "amount": "217.88"
+   }
+  ],
+  "should_review": false
+ },
+ "tuning/29-receipt-fenwick.pdf": {
+  "split": "tuning",
+  "type": "receipt",
+  "supplier": "Fenwick Stationery Store",
+  "number": "21559",
+  "issue_date": "2026-01-13",
+  "due_date": null,
+  "currency": "GBP",
+  "subtotal": null,
+  "tax": "3.99",
+  "total": "23.95",
+  "items": [
+   {
+    "description": "Envelopes DL, 50",
+    "amount": "15.52"
+   },
+   {
+    "description": "Stapler",
+    "amount": "8.43"
+   }
+  ],
+  "should_review": false
+ },
+ "heldout/30-bill-clearbrook.pdf": {
+  "split": "heldout",
+  "type": "bill",
+  "supplier": "Clearbrook Water Company",
+  "number": "ST177617",
+  "issue_date": "2026-03-07",
+  "due_date": "2026-03-28",
+  "currency": "GBP",
+  "subtotal": "134.91",
+  "tax": "26.98",
+  "total": "161.89",
+  "items": [
+   {
+    "description": "Water supplied, 44 cubic metres",
+    "amount": "64.39"
+   },
+   {
+    "description": "Sewerage, 44 cubic metres",
+    "amount": "55.27"
+   },
+   {
+    "description": "Meter charge",
+    "amount": "15.25"
+   }
+  ],
+  "should_review": false
+ }
+}

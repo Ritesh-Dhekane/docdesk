@@ -1,0 +1,25 @@
+Tallow Street Cleaning Services
+Depot 2, Tallow Street
+Northfield NF3 8DD
+VAT reg: GB871138614
+
+TAX INVOICE
+
+Inv No. 54168
+Date: 12 April 2026
+Due: 12 May 2026
+
+Bill to: Fernhill Accounting Office
+
+Description                                Qty     Unit price         Amount
+----------------------------------------------------------------------------
+Carpet shampoo, per room                     7          50.64         354.48
+Window cleaning                              7          30.31         212.17
+Office clean, weekly                         2         108.94         217.88
+----------------------------------------------------------------------------
+
+                                  Subtotal                            784.53
+                                  VAT (20%)                           156.91
+                                  Amount due                      GBP 941.44
+
+Payment terms: bank transfer

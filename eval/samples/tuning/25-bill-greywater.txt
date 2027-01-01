@@ -1,0 +1,21 @@
+Greywater Energy Supply
+PO Box 300
+Northfield NF9 0ZZ
+
+STATEMENT
+
+Bill number: A317461
+Statement date: 2026-04-16
+Billing period: 1 Apr 2026 to 15 Apr 2026
+Payment due by: 2026-05-07
+Account: Fernhill Accounting Office
+
+Description                                                                     Amount
+--------------------------------------------------------------------------------------
+Electricity used, 812 kWh at 0.2450                                             199.81
+Standing charge, 31 days                                                         33.44
+--------------------------------------------------------------------------------------
+
+                                            Subtotal                            233.25
+                                            VAT (20%)                            46.65
+                                            Amount to pay                      £279.90

@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1227 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+50 790 Td
+(Harbour Lane Stationers) Tj T*
+(14 Harbour Lane) Tj T*
+(Westmouth WM2 4TR) Tj T*
+(VAT reg: GB497442676) Tj T*
+() Tj T*
+(Invoice) Tj T*
+() Tj T*
+(Invoice # QP/9930) Tj T*
+(Date: 13/03/2026) Tj T*
+(Payment due: 27/04/2026) Tj T*
+() Tj T*
+(Bill to: Fernhill Accounting Office) Tj T*
+() Tj T*
+(Description                                Qty     Unit price         Amount) Tj T*
+(----------------------------------------------------------------------------) Tj T*
+(Lever arch files                             1           2.14           2.14) Tj T*
+(Printer toner, black                         3          62.49         187.47) Tj T*
+(Sticky notes, pack of 12                     5           5.06          25.30) Tj T*
+(Ballpoint pens, box of 50                    7           8.71          60.97) Tj T*
+(----------------------------------------------------------------------------) Tj T*
+() Tj T*
+(                                  Subtotal                            275.88) Tj T*
+(                                  VAT \(20%\)                            55.18) Tj T*
+(                                  Amount due                         £331.06) Tj T*
+() Tj T*
+(Payment terms: bank transfer) Tj T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000210 00000 n 
+0000000336 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1615
+%%EOF

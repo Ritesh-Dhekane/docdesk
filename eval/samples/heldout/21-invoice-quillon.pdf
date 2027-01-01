@@ -1,0 +1,61 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1239 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+50 790 Td
+(Quillon Print Works Ltd) Tj T*
+(Unit 6, Foundry Yard) Tj T*
+(Eastgate EG7 1LP) Tj T*
+() Tj T*
+(TAX INVOICE) Tj T*
+() Tj T*
+(Invoice Number: INV-2026-658) Tj T*
+(Date: 10/03/2026) Tj T*
+(Due date: 09/04/2026) Tj T*
+() Tj T*
+(Bill to: Fernhill Accounting Office) Tj T*
+() Tj T*
+(Description                                Qty     Unit price         Amount) Tj T*
+(----------------------------------------------------------------------------) Tj T*
+(Business cards, box of 250                   6          33.42         200.52) Tj T*
+(Letterheads, 500 sheets                      3          67.79         203.37) Tj T*
+(Roll-up banner                               2          62.49         124.98) Tj T*
+(Flyers A5, 1000                              1          76.57          76.57) Tj T*
+(----------------------------------------------------------------------------) Tj T*
+() Tj T*
+(                                  Subtotal                            605.44) Tj T*
+(                                  VAT \(20%\)                           121.09) Tj T*
+(                                  Total                           GBP 736.53) Tj T*
+() Tj T*
+(Payment terms: pay within 14 days of the invoice date) Tj T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000210 00000 n 
+0000000336 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1627
+%%EOF
