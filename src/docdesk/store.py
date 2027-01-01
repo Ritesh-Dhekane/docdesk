@@ -17,7 +17,7 @@ from docdesk.analyse import analyse
 from docdesk.check import review
 from docdesk.llm import Suggester
 from docdesk.model import DOC_TYPES, FIELD_NAMES, Extraction, Field
-from docdesk.reader import safe_name
+from docdesk.reader import clean_line, safe_name
 
 # Bump when the rules change, so documents are read again the next time they are added.
 ANALYSER_VERSION = "1"
@@ -174,4 +174,4 @@ def _valid(name: str, value: str) -> str:
         if not re.fullmatch(r"[A-Za-z]{3}", value):
             raise CorrectionError("The currency must be a three-letter code such as GBP.")
         return value.upper()
-    return " ".join(value.split())
+    return " ".join(clean_line(value).split())

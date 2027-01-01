@@ -30,6 +30,11 @@ def safe_name(name: str) -> str:
     return base
 
 
+def clean_line(text: str) -> str:
+    """Control characters (terminal escapes, text-direction tricks) become spaces; the text is only ever data."""
+    return "".join(c if c.isprintable() else " " for c in text)
+
+
 def read_pages(name: str, data: bytes) -> list[list[str]]:
     """Pages as lists of non-blank lines (trailing spaces removed, leading spaces kept)."""
     ext = PurePosixPath(name).suffix.lower()
@@ -47,7 +52,7 @@ def read_pages(name: str, data: bytes) -> list[list[str]]:
     if not any(re.search(r"\w", t) for t in texts):
         hint = f" It looks scanned. {SCANNED}" if ext == ".pdf" else ""
         raise DocumentError(f"{name}: no text found.{hint}")
-    return [[ln.rstrip() for ln in t.splitlines() if ln.strip()] for t in texts]
+    return [[clean_line(ln).rstrip() for ln in t.splitlines() if ln.strip()] for t in texts]
 
 
 def _read_text(name: str, data: bytes) -> list[str]:

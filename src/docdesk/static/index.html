@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>docdesk</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <h1>docdesk</h1>
+  <form id="ask" class="ask" autocomplete="off">
+    <label class="sr" for="question">Ask a question about your documents</label>
+    <input id="question" type="text" maxlength="1000" placeholder="How much did we pay Harbour Lane Stationers in March 2026?">
+    <button type="submit">Ask</button>
+  </form>
+  <a class="button quiet" href="/export.csv" download>Export CSV</a>
+</header>
+
+<section id="answer" class="card answer" hidden aria-live="polite"></section>
+
+<main class="layout">
+  <aside class="card side">
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Add documents">
+      <strong>Drop PDFs or text files here</strong>
+      <span>or choose files. Scanned images are not read.</span>
+      <input id="file" type="file" multiple accept=".pdf,.txt" class="sr" tabindex="-1">
+    </div>
+    <ul id="uploads" class="uploads" aria-live="polite"></ul>
+    <div class="filter" role="group" aria-label="Show">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="needs_review" aria-pressed="false">Needs review</button>
+    </div>
+    <ul id="list" class="list"></ul>
+  </aside>
+
+  <section id="work" class="work">
+    <p id="empty" class="card muted">Add a document to begin. Each field shows how sure docdesk is and where on the page it was read.</p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

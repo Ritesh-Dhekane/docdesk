@@ -135,7 +135,7 @@ def totals(
     return result
 
 
-def _passages(docs: list[Doc]) -> list[Passage]:
+def passages_of(docs: list[Doc]) -> list[Passage]:
     return [Passage(d.id, d.name, page, sents) for d in docs for page, sents in chunk_pages(["\n".join(p) for p in d.pages])]
 
 
@@ -145,7 +145,7 @@ def ask(docs: list[Doc], question: str) -> Answer:
         return Answer("refusal", "There are no documents yet. Add some first.")
     if MONEY_WORDS.search(question):
         return _ask_totals(docs, question)
-    hits = search(_passages(docs), question)
+    hits = search(passages_of(docs), question)
     return Answer("passages", "", hits=hits) if hits else Answer("refusal", NOT_FOUND)
 
 
